@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>ByteBites - Smart Food Delivery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style-v1.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+    <img src="logo.png" alt="ByteBites Logo" class="nav-logo-img">
+    ByteBites
+</div>
+        <ul>
+            <li><a href="#how-it-works">How it Works</a></li>
+            <li><a href="#menu">Our Plans</a></li>
+            <li><a href="#contact">Contact Us</a></li> <li><a href="#subscribe" class="nav-btn">Get Started</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-text">
+            <div class="badge">Premium Nutrition ✨</div>
+            <h1>Healthy food,<br>Healthy you.</h1>
+            <p>Your journey to wellness starts with what's on your plate. We deliver chef-prepared, personalized meal plans tailored to your health goals.</p>
+            <a href="#subscribe" class="cta-button">Design My Diet Plan</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80" alt="Healthy fresh food bowl">
+        </div>
+    </header>
+
+    <section id="how-it-works" class="steps-section">
+        <h2>How ByteBites Works</h2>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Personalized Profile</h3>
+                <p>Provide your details, and our nutritionists will calculate the perfect balance for your body.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>Freshly Prepared</h3>
+                <p>Our expert chefs prepare your meals daily using locally sourced, high-quality ingredients.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>Doorstep Delivery</h3>
+                <p>Enjoy hot, healthy meals delivered to your home or office exactly when you want them.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="subscribe" class="form-section">
+        <div class="form-container">
+            <h2>Build Your Plan</h2>
+            <p class="form-subtitle">Fill in your details to customize your experience.</p>
+            
+            <form id="subscription-form">
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" placeholder="20" required>
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" id="weight" placeholder="70" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="diet">Preferred Diet</label>
+                        <select id="diet" required>
+                            <option value="" disabled selected>Choose a diet...</option>
+                            <option value="veg">Vegetarian</option>
+                            <option value="non-veg">Non-Vegetarian</option> <option value="vegan">Vegan</option>
+                            <option value="keto">Keto</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="time">Delivery Time (5 AM - 11 PM)</label>
+                        <input type="time" id="time" min="05:00" max="23:00" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="plan">Subscription Plan</label>
+                        <select id="plan" required>
+                            <option value="1-week">1 Week Trial - ₹1500</option>
+                            <option value="1-month">1 Month Standard - ₹5000</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Proceed to Checkout</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <h2>Get in Touch</h2>
+            <p>Have questions about your macros, our ingredients, or your delivery? Reach out to our nutrition team!</p>
+            
+            <div class="contact-details">
+                <div class="contact-item">
+                    <span class="icon">📍</span>
+                    <h4>Visit Us</h4>
+                    <p>ByteBites Kitchen, SV Road,<br>Borivali West, Mumbai, 400092</p>
+                </div>
+                
+                <div class="contact-item">
+                    <span class="icon">📞</span>
+                    <h4>Call Us</h4>
+                    <p>+91 98765 43210</p>
+                </div>
+                
+                <div class="contact-item">
+                    <span class="icon">✉️</span>
+                    <h4>Email Us</h4>
+                    <p>support@bytebites.in</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            
+            <p>&copy; 2026 ByteBites India. All Rights Reserved.</p>
+            <p class="team-credit">Designed with ❤️ </p>
+        </div>
+    </footer>
+    
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <h2>Secure Checkout</h2>
+            <p>Enter payment details for ByteBites.</p>
+            <input type="text" placeholder="Card Number" required>
+            <div class="input-row">
+                <input type="text" placeholder="MM/YY" required>
+                <input type="password" placeholder="CVV" required>
+            </div>
+            <button id="pay-button" class="submit-btn">Pay Now</button>
+            <button id="close-modal" class="cancel-btn">Cancel</button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // 1. Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAtxqeX0gzqv9rDytNGXxEUDRN2on-lIZE",
+            authDomain: "bytebites-official.firebaseapp.com",
+            projectId: "bytebites-official",
+            storageBucket: "bytebites-official.firebasestorage.app",
+            messagingSenderId: "245203620976",
+            appId: "1:245203620976:web:e8ef24e4c2d3322c6350b5"
+        };
+
+        // 2. Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // 3. ByteBites App Logic
+        const form = document.getElementById('subscription-form');
+        const modal = document.getElementById('payment-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const payBtn = document.getElementById('pay-button');
+
+        // Open Modal on Form Submit
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Time validation (5 AM - 11 PM)
+            const timeVal = document.getElementById('time').value;
+            const hour = parseInt(timeVal.split(':')[0]);
+            if (hour < 5 || hour >= 23) {
+                alert("Please select a delivery time between 5:00 AM and 11:00 PM.");
+                return;
+            }
+            modal.style.display = 'flex';
+        });
+
+        // Close Modal
+        closeModalBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        // Save to Database
+        payBtn.addEventListener('click', async () => {
+            const customerData = {
+                fullName: document.getElementById('name').value,
+                age: document.getElementById('age').value,
+                weight: document.getElementById('weight').value,
+                dietType: document.getElementById('diet').value,
+                deliveryTime: document.getElementById('time').value,
+                plan: document.getElementById('plan').value,
+                timestamp: new Date()
+            };
+
+            try {
+                payBtn.innerText = "Processing...";
+                payBtn.disabled = true;
+
+                // Sending to Firestore
+                await addDoc(collection(db, "subscribers"), customerData);
+                
+                alert("ByteBites: Success! Your healthy journey begins now.");
+                modal.style.display = 'none';
+                form.reset();
+            } catch (error) {
+                console.error("Error:", error);
+                alert("Connection failed. Check your internet or Firebase console.");
+            } finally {
+                payBtn.innerText = "Pay Now";
+                payBtn.disabled = false;
+            }
+        });
+    </script>
+    </body>
+</html>
