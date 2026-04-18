@@ -1,3 +1,8 @@
+.env
+.env.local
+.env.*.local
+.firebaserc
+firebase.json
 404.html
 logo.png
 firebase.json

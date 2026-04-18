@@ -157,18 +157,9 @@
     </div>
 
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { firebaseConfig } from './src/config/firebase-config.js';
 
-        // 1. Firebase Configuration
-        const firebaseConfig = {
-            apiKey: "AIzaSyAtxqeX0gzqv9rDytNGXxEUDRN2on-lIZE",
-            authDomain: "bytebites-official.firebaseapp.com",
-            projectId: "bytebites-official",
-            storageBucket: "bytebites-official.firebasestorage.app",
-            messagingSenderId: "245203620976",
-            appId: "1:245203620976:web:e8ef24e4c2d3322c6350b5"
-        };
+         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 
         // 2. Initialize Firebase
         const app = initializeApp(firebaseConfig);
