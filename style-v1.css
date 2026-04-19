@@ -203,17 +203,7 @@ input:focus, select:focus { border-color: var(--brand-green); background-color: 
     color: #94a3b8 !important; /* Ensure the text inside is visible */
 }
 
-html {
-    background-color: #0f172a; }
 
-.contact-section, .site-footer {
-    background-color: #0f172a !important;
-    width: 100%;
-    margin: 0;
-    padding-left: 5%;
-    padding-right: 5%;
-    box-sizing: border-box; 
-}
 
 /* Styling for the logo image in the nav bar */
 .nav-logo-img {
