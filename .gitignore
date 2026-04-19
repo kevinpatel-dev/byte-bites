@@ -17,7 +17,7 @@ firebase-debug.*.log*
 
 # Firebase cache
 .firebase/
-
+.src
 # Firebase config
 .firebaserc
 .firebase-config.js
