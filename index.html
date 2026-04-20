@@ -6,19 +6,20 @@
     <meta name="theme-color" content="#0f172a">
     <title>ByteBites - Smart Food Delivery</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style-v1.css">
+    <link rel="stylesheet" href="style-v1.css?v=7">
 </head>
 <body>
 
     <nav>
         <div class="logo">
-    <img src="logo.png" alt="ByteBites Logo" class="nav-logo-img">
-    
-</div>
-        <ul>
+            <img src="logo.png" alt="ByteBites Logo" class="nav-logo-img">
+        </div>
+        <div class="menu-toggle" id="mobile-menu">☰</div>
+        
+        <ul id="nav-list">
             <li><a href="#how-it-works">How it Works</a></li>
-            <li><a href="#menu">Our Plans</a></li>
-            <li><a href="#contact">Contact Us</a></li> <li><a href="#subscribe" class="nav-btn">Get Started</a></li>
+            <li><a href="#contact">Contact Us</a></li> 
+            <li><a href="#subscribe" class="nav-btn">Get Started</a></li>
         </ul>
     </nav>
 
@@ -81,24 +82,56 @@
                         <label for="diet">Preferred Diet</label>
                         <select id="diet" required>
                             <option value="" disabled selected>Choose a diet...</option>
-                            <option value="veg">Vegetarian</option>
-                            <option value="non-veg">Non-Vegetarian</option> <option value="vegan">Vegan</option>
-                            <option value="keto">Keto</option>
+                            <optgroup label="Standard Options">
+                                <option value="veg">Vegetarian</option>
+                                <option value="non-veg">Non-Vegetarian</option>
+                                <option value="vegan">Vegan</option>
+                            </optgroup>
+                            <optgroup label="Specialty Diets">
+                                <option value="keto">Keto</option>
+                                <option value="paleo">Paleo</option>
+                                <option value="gluten-free">Gluten Free</option>
+                            </optgroup>
                         </select>
                     </div>
                 </div>
 
                 <div class="input-row">
                     <div class="input-group">
-                        <label for="time">Delivery Time (5 AM - 11 PM)</label>
-                        <input type="time" id="time" min="05:00" max="23:00" required>
-                    </div>
-                    <div class="input-group">
                         <label for="plan">Subscription Plan</label>
                         <select id="plan" required>
-                            <option value="1-week">1 Week Trial - ₹1500</option>
-                            <option value="1-month">1 Month Standard - ₹5000</option>
+                            <option value="" disabled selected>Choose your tier...</option>
+                            <option value="basic">Basic Plan (1200-1600 cal) - ₹499/day</option>
+                            <option value="standard">Standard Plan (High Protein) - ₹700/day</option>
+                            <option value="premium">Premium Plan (Pre/Post Workout) - ₹1000/day</option>
                         </select>
+                    </div>
+                </div>
+
+                <div class="input-row checkbox-row">
+                    <div class="input-group">
+                        <label>Delivery Slots (Set your preferred time)</label>
+                        <div class="time-slot-group">
+                            <div class="time-item">
+                                <label for="time-breakfast">Breakfast</label>
+                                <input type="time" id="time-breakfast">
+                            </div>
+                            <div class="time-item">
+                                <label for="time-lunch">Lunch</label>
+                                <input type="time" id="time-lunch">
+                            </div>
+                            <div class="time-item">
+                                <label for="time-dinner">Dinner</label>
+                                <input type="time" id="time-dinner">
+                            </div>
+                        </div>
+                    </div>    
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="health">Health Issues / Allergies</label>
+                        <textarea id="health" rows="3" placeholder="E.g., Peanut allergy, diabetes, etc. (Optional)"></textarea>
                     </div>
                 </div>
 
@@ -136,7 +169,6 @@
 
     <footer class="site-footer">
         <div class="footer-content">
-            
             <p>&copy; 2026 ByteBites India. All Rights Reserved.</p>
             <p class="team-credit">Designed with ❤️ </p>
         </div>
@@ -156,48 +188,64 @@
         </div>
     </div>
 
-    <script type="module">
+<script>
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+        const navLinks = document.querySelectorAll('#nav-list li a');
+
+        mobileMenu.addEventListener('click', () => {
+            navList.classList.toggle('active');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => navList.classList.remove('active'));
+        });
+</script>
+
+<script type="module">
         import { firebaseConfig } from './src/config/firebase-config.js';
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
         import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-        // 2. Initialize Firebase
+        
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        // 3. ByteBites App Logic
         const form = document.getElementById('subscription-form');
         const modal = document.getElementById('payment-modal');
         const closeModalBtn = document.getElementById('close-modal');
         const payBtn = document.getElementById('pay-button');
 
-        // Open Modal on Form Submit
         form.addEventListener('submit', (e) => {
             e.preventDefault();
             
-            // Time validation (5 AM - 11 PM)
-            const timeVal = document.getElementById('time').value;
-            const hour = parseInt(timeVal.split(':')[0]);
-            if (hour < 5 || hour >= 23) {
-                alert("Please select a delivery time between 5:00 AM and 11:00 PM.");
+            // New Validation: Check if at least one time is set
+            const tBreakfast = document.getElementById('time-breakfast').value;
+            const tLunch = document.getElementById('time-lunch').value;
+            const tDinner = document.getElementById('time-dinner').value;
+
+            if (!tBreakfast && !tLunch && !tDinner) {
+                alert("Please set a time for at least one delivery meal.");
                 return;
             }
             modal.style.display = 'flex';
         });
 
-        // Close Modal
-        closeModalBtn.addEventListener('click', () => {
-            modal.style.display = 'none';
-        });
+        closeModalBtn.addEventListener('click', () => modal.style.display = 'none');
 
-        // Save to Database
         payBtn.addEventListener('click', async () => {
             const customerData = {
                 fullName: document.getElementById('name').value,
                 age: document.getElementById('age').value,
                 weight: document.getElementById('weight').value,
                 dietType: document.getElementById('diet').value,
-                deliveryTime: document.getElementById('time').value,
                 plan: document.getElementById('plan').value,
+                // Saving the exact times requested
+                deliverySchedule: {
+                    breakfast: document.getElementById('time-breakfast').value || "Skip",
+                    lunch: document.getElementById('time-lunch').value || "Skip",
+                    dinner: document.getElementById('time-dinner').value || "Skip"
+                },
+                healthIssues: document.getElementById('health').value || "None", 
                 timestamp: new Date()
             };
 
@@ -205,7 +253,6 @@
                 payBtn.innerText = "Processing...";
                 payBtn.disabled = true;
 
-                // Sending to Firestore
                 await addDoc(collection(db, "subscribers"), customerData);
                 
                 alert("ByteBites: Success! Your healthy journey begins now.");
@@ -220,5 +267,5 @@
             }
         });
     </script>
-    </body>
+</body>
 </html>

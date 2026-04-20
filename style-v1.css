@@ -1,19 +1,7 @@
-html, body {
-    overflow-x: hidden;
-    width: 100%;
-    background-color: #fafaf9; 
-}
-
-.contact-section, .site-footer {
-    background-color: #0f172a !important;
-    width: 100vw;
-    margin-left: calc(-50vw + 50%); 
-}
-
 /* Base Reset & Typography */
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-html { scroll-behavior: smooth; }
-body { background-color: #fafaf9; color: #334155; }
+html { scroll-behavior: smooth; background-color: #fafaf9; }
+body { background-color: #fafaf9; color: #334155; overflow-x: hidden; width: 100%; }
 
 /* Variables for our appetizing colors */
 :root {
@@ -27,12 +15,28 @@ body { background-color: #fafaf9; color: #334155; }
 /* Floating Navigation */
 nav {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 20px 5% ; position: sticky; top: 0; z-index: 1000;
+    padding: 20px 5%; position: sticky; top: 0; z-index: 1000;
     background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);
     box-shadow: 0 2px 10px rgba(0,0,0,0.05);
 }
-.logo { font-size: 1.8rem; font-weight: 800; color: var(--text-dark); display: flex; align-items: center; gap: 5px; }
-.logo .leaf { font-size: 1.5rem; }
+.logo { font-size: 1.8rem; font-weight: 800; color: var(--text-dark); display: flex; align-items: center; gap: 5px; line-height: 1; }
+
+.nav-logo-img {
+    height: 80px; 
+    width: auto;
+    margin-right: 10px;
+    transform: scale(1.2); 
+    filter: drop-shadow(0px 4px 4px rgba(0,0,0,0.1)); 
+}
+
+/* Hamburger Menu Toggle (Hidden on PC) */
+.menu-toggle {
+    display: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--text-dark);
+}
+
 nav ul { list-style: none; display: flex; gap: 30px; align-items: center; }
 nav ul li a { color: var(--text-light); text-decoration: none; font-weight: 600; transition: 0.3s; }
 nav ul li a:hover { color: var(--brand-orange); }
@@ -88,12 +92,35 @@ form { display: flex; flex-direction: column; gap: 20px; }
 .input-row { display: flex; gap: 20px; }
 .input-group { display: flex; flex-direction: column; flex: 1; }
 label { font-weight: 600; color: var(--text-dark); margin-bottom: 8px; font-size: 0.9rem; }
-input, select {
+
+/* Inputs, Selects, and Textareas */
+input, select, textarea {
     padding: 15px; border: 2px solid #e2e8f0; border-radius: 12px;
     font-size: 1rem; color: var(--text-dark); outline: none; transition: 0.3s;
-    background-color: #f8fafc;
+    background-color: #f8fafc; font-family: 'Poppins', sans-serif;
 }
-input:focus, select:focus { border-color: var(--brand-green); background-color: white; }
+textarea { resize: vertical; }
+input:focus, select:focus, textarea:focus { border-color: var(--brand-green); background-color: white; }
+
+/* Custom Checkbox Styling */
+/* Custom Time Slot Styling */
+.time-slot-group { display: flex; flex-direction: column; gap: 10px; margin-top: 5px; }
+.time-item { 
+    display: flex; align-items: center; justify-content: space-between; 
+    background: #f8fafc; padding: 10px 15px; border: 2px solid #e2e8f0; border-radius: 12px; 
+}
+.time-item label { margin: 0; font-weight: 600; color: var(--text-dark); cursor: pointer; }
+
+/* We reset the default input styling for the time pickers so they look clean inside the box */
+.time-item input[type="time"] { 
+    border: none; background: transparent; outline: none; 
+    font-size: 1rem; color: var(--brand-green); font-weight: 800; padding: 0; cursor: pointer;
+}
+
+/* Ensure the Hamburger Menu forces display when active */
+@media (max-width: 768px) {
+    nav ul.active { display: flex !important; }
+}
 
 .submit-btn {
     background: var(--brand-green); color: white; border: none; padding: 18px;
@@ -111,137 +138,88 @@ input:focus, select:focus { border-color: var(--brand-green); background-color: 
 .cancel-btn { background: #f1f5f9; color: var(--text-light); border: none; padding: 15px; border-radius: 12px; margin-top: 10px; cursor: pointer; width: 100%; font-weight: 600; }
 .cancel-btn:hover { background: #e2e8f0; }
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
-    .hero { flex-direction: column; text-align: center; padding-top: 20px; }
-    .input-row { flex-direction: column; gap: 20px; }
-    nav ul { display: none; /* simple mobile hide for now */ }
-}
-
-/* Contact Section (Footer) */
+/* Contact Section (Full Width Dark Background) */
 .contact-section {
     background-color: #0f172a !important;
     color: white;
-    padding: 80px 5% 80px 5%; /* CHANGED: Added the 80px bottom padding back here */
+    padding: 80px 5% 80px 5%;
     text-align: center;
     margin-top: 60px;
+    width: 100vw;
+    margin-left: calc(-50vw + 50%); 
+    box-sizing: border-box;
 }
 
-.contact-container {
-    max-width: 1000px;
-    margin: 0 auto;
-}
-
-.contact-section h2 {
-    font-size: 2.5rem;
-    color: var(--bg-white);
-    margin-bottom: 15px;
-}
-
-.contact-section > p {
-    color: #94a3b8; /* Soft grayish-blue */
-    margin-bottom: 50px;
-    font-size: 1.1rem;
-}
+.contact-container { max-width: 1000px; margin: 0 auto; }
+.contact-section h2 { font-size: 2.5rem; color: var(--bg-white); margin-bottom: 15px; }
+.contact-section > p { color: #94a3b8; margin-bottom: 50px; font-size: 1.1rem; }
 
 .contact-details {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    flex-wrap: wrap;
-    margin-top: 40px;
-    margin-bottom: 0; 
+    display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 40px; margin-bottom: 0; 
 }
 
 .contact-item {
-    background: rgba(255, 255, 255, 0.05); /* Slight transparent white */
-    padding: 30px;
-    border-radius: 15px;
-    width: 280px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: 0.3s;
+    background: rgba(255, 255, 255, 0.05); padding: 30px; border-radius: 15px;
+    width: 280px; border: 1px solid rgba(255, 255, 255, 0.1); transition: 0.3s;
 }
-
-.contact-item:hover {
-    transform: translateY(-5px);
-    background: rgba(255, 255, 255, 0.08);
-}
-
-.contact-item .icon {
-    font-size: 2rem;
-    display: block;
-    margin-bottom: 15px;
-}
-
-.contact-item h4 {
-    color: var(--brand-green);
-    margin-bottom: 10px;
-    font-size: 1.2rem;
-}
-
-.contact-item p {
-    color: #cbd5e1;
-    line-height: 1.5;
-}
+.contact-item:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.08); }
+.contact-item .icon { font-size: 2rem; display: block; margin-bottom: 15px; }
+.contact-item h4 { color: var(--brand-green); margin-bottom: 10px; font-size: 1.2rem; }
+.contact-item p { color: #cbd5e1; line-height: 1.5; }
 
 /* Copyright Footer Styling */
 .site-footer {
     background-color: #0f172a !important; 
     color: #94a3b8 !important;
-    padding: 40px 0;
+    padding: 40px 5%;
     text-align: center;
-    border-top: 1px solid rgba(255, 255, 255, 0.1); /* The horizontal line */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    box-sizing: border-box;
 }
 
-.footer-content p {
-    margin: 8px 0; 
-    font-size: 0.9rem;
-    letter-spacing: 0.5px; 
-}
+.footer-content p { margin: 8px 0; font-size: 0.9rem; letter-spacing: 0.5px; }
+.site-footer p { color: #94a3b8 !important; }
 
-.site-footer p {
-    color: #94a3b8 !important; /* Ensure the text inside is visible */
-}
-
-
-
-/* Styling for the logo image in the nav bar */
-.nav-logo-img {
-    height: 80px; /* Doubled the size from 40px */
-    width: auto;
-    margin-right: 10px;
-    /* This makes it pop out slightly without making the nav bar too "fat" */
-    transform: scale(1.2); 
-    filter: drop-shadow(0px 4px 4px rgba(0,0,0,0.1)); /* Optional: adds a tiny professional shadow */
-}
-
-/* Ensure the text stays perfectly aligned with the bigger logo */
-.logo {
-    display: flex;
-    align-items: center;
-    font-size: 1.8rem;
-    font-weight: 800;
-    color: var(--text-dark);
-    line-height: 1;
-}
-
-/* Mobile-specific logo adjustment (The Sweet Spot) */
+/* ==========================================================================
+   Responsive & Mobile Adjustments (Max-width: 768px)
+   ========================================================================== */
 @media (max-width: 768px) {
+    /* General Mobile Tweaks */
+    .hero { flex-direction: column; text-align: center; padding-top: 20px; }
+    .input-row { flex-direction: column; gap: 20px; }
+    
+    /* Mobile Logo (The Sweet Spot) */
     .nav-logo-img {
-        height: 55px !important;       /* Bumped up from 35px to a healthy 55px */
-        max-width: none !important;    /* Removed the restriction so it can breathe */
+        height: 55px !important;
+        max-width: none !important;
         object-fit: contain !important;
         margin-right: 8px !important;
         transform: none !important;
     }
+    .logo { font-size: 1.4rem !important; }
 
-    .logo {
-        font-size: 1.4rem !important;  /* Bumped text size up a little to match */
-        display: flex;
-        align-items: center;
+    /* Hamburger Menu Logic */
+    .menu-toggle { display: block; }
+    
+    nav { padding: 15px 5% !important; }
+    
+    nav ul {
+        display: none; /* Hide default row */
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.98); /* Almost solid so it covers text behind it */
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        padding: 20px 5%;
+        gap: 20px;
+        text-align: center;
+        border-top: 1px solid #f1f5f9;
     }
     
-    nav {
-        padding: 15px 5% !important;   /* Gave the nav bar a tiny bit more height */
-    }
+    nav ul.active { display: flex; } /* Shown when hamburger is clicked */
 }
